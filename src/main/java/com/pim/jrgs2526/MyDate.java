@@ -46,11 +46,17 @@ public class MyDate {
         this(19, Months.DECEMBER, 2007);
     }
 
-    // constructor con parámetros
+    // Constructor con parámetros
     public MyDate(int day, Months month, int year) {
-        this.day = day;
-        this.month = month;
-        this.year = year;
+
+        // Comprobamos que la fecha sea válida
+        if (!isValidDate(day, month, year))
+            throw new IllegalArgumentException(ERR_INVALID_DATE);
+        else {
+            this.day = day;
+            this.month = month;
+            this.year = year;
+        }
     }
 
     // getters
@@ -67,5 +73,15 @@ public class MyDate {
     }
     public void setYear(int year) {
         this.year = year;
+    }
+
+    // comprobar si una fecha es valida
+    private boolean isValidDate(int day, Months month, int year) {
+
+        // comprobacion de que mes no sea nulo y el día sea positivo
+        if (month == null || day < 1)
+            return false;
+
+        return day <= 31;
     }
 }
