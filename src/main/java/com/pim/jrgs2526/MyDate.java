@@ -81,7 +81,30 @@ public class MyDate {
         // comprobacion de que mes no sea nulo y el día sea positivo
         if (month == null || day < 1)
             return false;
+        // comprobacion de que el día no supere los días del mes
+        return day <= daysInMonth(month, year);
+    }
 
-        return day <= 31;
+    // obtener los dias que tiene un mes
+    private int daysInMonth(Months month, int year) {
+        switch (month) {
+            case FEBRUARY:
+                return isLeapYear(year) ? 29 : 28;
+            // Meses que tienen 30 días
+            case APRIL:
+            case JUNE:
+            case SEPTEMBER:
+            case NOVEMBER:
+                return 30;
+            // meses que tienen 31 días
+            default:
+                return 31;
+        }
+    }
+
+    // comprobar si el año es bisiesto
+    private boolean isLeapYear(int year) {
+        return year % 400 == 0 ||
+                (year % 4 == 0 && year % 100 != 0);
     }
 }
