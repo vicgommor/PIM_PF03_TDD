@@ -66,7 +66,10 @@ public class MyDate {
 
     // Setters
     public void setDay(int day) {
-        this.day = day;
+        // Comprobamos que el día sea válido para ese mes y año
+        if (!isValidDate(day, this.month, this.year))
+            throw new IllegalArgumentException(ERR_INVALID_DAY);
+        else {this.day = day;}
     }
     public void setMonth(Months month) {
 
