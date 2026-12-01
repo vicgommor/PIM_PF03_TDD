@@ -34,4 +34,38 @@ public class MyDate {
             return null;
         }
     }
+
+    // Atributos ( necesarios para poder almacenar y comprobar las fechas)
+    private int day;
+    private Months month;
+    private int year;
+
+    // Constructor vacío con una fecha válida por defecto
+    // y que cuando se llame vacio cree una por defecto
+    public MyDate() {
+        this(19, Months.DECEMBER, 2007);
+    }
+
+    // constructor con parámetros
+    public MyDate(int day, Months month, int year) {
+        this.day = day;
+        this.month = month;
+        this.year = year;
+    }
+
+    // getters
+    public int getDay() {return day;}
+    public Months getMonth() {return month;}
+    public int getYear() {return year;}
+
+    // Setters
+    public void setDay(int day) {
+        this.day = day;
+    }
+    public void setMonth(Months month) {
+        this.month = month;
+    }
+    public void setYear(int year) {
+        this.year = year;
+    }
 }
