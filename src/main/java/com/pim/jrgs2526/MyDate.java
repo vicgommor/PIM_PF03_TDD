@@ -69,7 +69,11 @@ public class MyDate {
         this.day = day;
     }
     public void setMonth(Months month) {
-        this.month = month;
+
+        // Comprobamos que el día exista en el nuevo mes
+        if (!isValidDate(this.day, month, this.year))
+            throw new IllegalArgumentException(ERR_INVALID_MONTH);
+        else {this.month = month;}
     }
     public void setYear(int year) {
         this.year = year;
