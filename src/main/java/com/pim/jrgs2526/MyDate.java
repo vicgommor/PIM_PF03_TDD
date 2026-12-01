@@ -79,7 +79,11 @@ public class MyDate {
         else {this.month = month;}
     }
     public void setYear(int year) {
-        this.year = year;
+
+        // Comprobamos que la fecha siga siendo válida al cambiar el año
+        if (!isValidDate(this.day, this.month, year))
+            throw new IllegalArgumentException(ERR_INVALID_YEAR);
+        else {this.year = year;}
     }
 
     // comprobar si una fecha es valida
